@@ -4,6 +4,7 @@ import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.EGLContext
 import android.opengl.EGLDisplay
+import android.opengl.EGLExt
 import android.opengl.EGLSurface
 import android.view.Surface
 
@@ -88,7 +89,7 @@ class EglCore(sharedContext: EGLContext = EGL14.EGL_NO_CONTEXT) {
     }
 
     fun setPresentationTime(surface: EGLSurface, nsecs: Long) {
-        EGL14.eglPresentationTimeANDROID(eglDisplay, surface, nsecs)
+        EGLExt.eglPresentationTimeANDROID(eglDisplay, surface, nsecs)
         checkEglError("eglPresentationTimeANDROID")
     }
 
